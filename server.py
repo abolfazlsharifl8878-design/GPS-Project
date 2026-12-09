@@ -70,7 +70,6 @@ def get_map():
     </html>
     """
 
-# این بخش جدید برای گوشی است
 @app.get("/share", response_class=HTMLResponse)
 def get_share_page():
     return """
@@ -106,7 +105,6 @@ def get_share_page():
                     document.getElementById('startBtn').style.display = 'none';
                     document.getElementById('stopBtn').style.display = 'inline-block';
 
-                    // دریافت موقعیت هر ۵ ثانیه یک‌بار
                     watchId = navigator.geolocation.watchPosition(
                         sendLocation, 
                         showError, 
@@ -116,40 +114,3 @@ def get_share_page():
                     document.getElementById('status').innerText = "خطا: مرورگر شما از موقعیت‌یاب پشتیبانی نمی‌کند.";
                 }
             }
-
-            function stopSharing() {
-                if (watchId !== null) {
-                    navigator.geolocation.clearWatch(watchId);
-                    watchId = null;
-                }
-                document.getElementById('status').innerText = "وضعیت: متوقف شد.";
-                document.getElementById('startBtn').style.display = 'inline-block';
-                document.getElementById('stopBtn').style.display = 'none';
-            }
-
-            function sendLocation(position) {
-                var lat = position.coords.latitude;
-                var lon = position.coords.longitude;
-                
-                fetch('/update_location', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ latitude: lat, longitude: lon })
-                })
-                .then(response => {
-                    if(response.ok) {
-                        document.getElementById('status').innerText = "وضعیت: موقعیت با موفقیت ارسال شد. (" + lat + ", " + lon + ")";
-                    }
-                })
-                .catch(error => {
-                    document.getElementById('status').innerText = "خطا در ارسال به سرور.";
-                });
-            }
-
-            function showError(error) {
-                document.getElementById('status').innerText = "خطا در دریافت موقعیت. لطفاً دسترسی GPS را بررسی کنید.";
-            }
-        </script>
-    </body>
-    </html>
-    """
